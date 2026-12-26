@@ -25,19 +25,13 @@ export const groups: { title: string; links: { label: string; description: strin
     ],
   },
   {
-    title: "Conversa e leitura",
+    title: "Conversa",
     links: [
       {
         label: "Fale comigo no WhatsApp",
         description: "Você conversa direto comigo.",
         url: "https://wa.me/5548991155880",
         icon: "whatsapp",
-      },
-      {
-        label: "Brutalmente Lúcido",
-        description: "O que eu escrevi sobre negócios e IA.",
-        url: "https://olucasales.substack.com",
-        icon: "texto",
       },
     ],
   },
