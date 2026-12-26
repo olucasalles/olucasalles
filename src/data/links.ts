@@ -1,49 +1,49 @@
 export const profile = {
   name: "Lucas Sales",
-  subtitle: "Brutalmente Lúcido",
-  bio: "Construtor de negócios + IA | Founder @agenciatlx",
-  photo: "/images/lucas-profile.jpg",
+  bio: ["Marido, pai e empresário.", "Engenheiro e incorporador. Construo com plano, estratégia e IA."],
 };
 
-export const featuredLinks = [
-  {
-    label: "Assinar Brutalmente Lúcido",
-    url: "https://olucasales.substack.com",
-    emoji: "\uD83D\uDD25",
-    description: "Newsletter semanal — dados, fatos e números",
-  },
-];
+export type LinkIcon = "tlx" | "casa" | "whatsapp" | "texto";
 
-export const secondaryLinks = [
+// O primeiro link é o destaque da página.
+export const groups: { title: string; links: { label: string; description: string; url: string; icon: LinkIcon }[] }[] = [
   {
-    label: "Ed. #002 — O Método de Saída",
-    url: "https://open.substack.com/pub/olucasales/p/o-metodo-de-saida?r=5h1b8e&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
-    emoji: "\uD83D\uDD13",
+    title: "O que estou construindo",
+    links: [
+      {
+        label: "O que trava a sua operação?",
+        description: "Comece pelo diagnóstico da sua empresa na TLX.",
+        url: "https://agenciatlx.com/?utm_source=olucasales&utm_medium=links",
+        icon: "tlx",
+      },
+      {
+        label: "As duas casas da obra",
+        description: "Residencial Campiello, em Nova Veneza/SC.",
+        url: "https://campiello.com.br/?utm_source=olucasales&utm_medium=links",
+        icon: "casa",
+      },
+    ],
   },
   {
-    label: "Ed. #001 — A Armadilha da Utilidade",
-    url: "https://olucasales.substack.com/p/a-armadilha-da-utilidade",
-    emoji: "\uD83D\uDCD6",
-  },
-  {
-    label: "TLX — Inteligência de Mercado",
-    url: "https://agenciatlx.com",
-    emoji: "\uD83D\uDCBC",
-  },
-  {
-    label: "WhatsApp",
-    url: "https://wa.me/5548991155880",
-    emoji: "\uD83D\uDCAC",
+    title: "Conversa e leitura",
+    links: [
+      {
+        label: "Fale comigo no WhatsApp",
+        description: "Você conversa direto comigo.",
+        url: "https://wa.me/5548991155880",
+        icon: "whatsapp",
+      },
+      {
+        label: "Brutalmente Lúcido",
+        description: "O que eu escrevi sobre negócios e IA.",
+        url: "https://olucasales.substack.com",
+        icon: "texto",
+      },
+    ],
   },
 ];
 
 export const socialLinks = [
-  { platform: "instagram" as const, url: "https://instagram.com/olucasalles", label: "Instagram" },
-  { platform: "threads" as const, url: "https://threads.net/@olucasalles", label: "Threads" },
-  { platform: "substack" as const, url: "https://olucasales.substack.com", label: "Substack" },
+  { label: "Instagram", url: "https://instagram.com/olucasalles" },
+  { label: "Threads", url: "https://threads.net/@olucasalles" },
 ];
-
-export const footer = {
-  tagline: "Dados, fatos e números.",
-  copyright: "\u00A9 2026 Lucas Sales",
-};

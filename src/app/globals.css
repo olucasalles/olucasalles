@@ -1,124 +1,64 @@
 @import "tailwindcss";
 
-/* ═══════════════════════════════════════════════════════════════
-   LP LINKS — olucasales.com.br
-   Palette: M03 Marca Pessoal (Preto + Azul Marinho + Branco)
-   Infrastructure: Brandbook TLX tokens (spacing, radius, transitions)
-   ═══════════════════════════════════════════════════════════════ */
-
-@theme {
-  /* Font families */
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-
-  /* Colors — M03 Marca Pessoal */
-  --color-base: #0A0A0A;
-  --color-surface: #111111;
-  --color-card: #161616;
-  --color-primary: #FAFAFA;
-  --color-secondary: #9CA3AF;
-  --color-muted: #6B7280;
-  --color-faint: #4B5563;
-  --color-accent: #1B2A4A;
-  --color-accent-hover: #243560;
-  --color-accent-subtle: rgba(27, 42, 74, 0.15);
-  --color-cta: #4A5D3A;
-  --color-cta-hover: #5A7048;
-  --color-edge: rgba(250, 250, 250, 0.08);
-  --color-edge-hover: rgba(250, 250, 250, 0.15);
-  --color-edge-active: rgba(250, 250, 250, 0.20);
-
-  /* Spacing Scale (from brandbook) */
-  --space-0: 0px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-
-  /* Border radius — sharp, architectural */
-  --radius-card: 0px;
-  --radius-button: 0px;
-  --radius-pill: 9999px;
-
-  /* Transitions */
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --duration-slow: 500ms;
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ── Base Styles ─────────────────────────────────────────────── */
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--color-base);
-  color: var(--color-primary);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* ── Animations ──────────────────────────────────────────────── */
-
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes photo-reveal {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-photo {
-  animation: photo-reveal 0.5s var(--ease-spring) forwards;
-}
-
-/* Stagger children — 50ms between each (briefing spec) */
-.stagger > * {
-  opacity: 0;
-  animation: fade-in-up 0.5s var(--ease-spring) forwards;
-}
-.stagger > *:nth-child(1) { animation-delay: 100ms; }
-.stagger > *:nth-child(2) { animation-delay: 150ms; }
-.stagger > *:nth-child(3) { animation-delay: 200ms; }
-.stagger > *:nth-child(4) { animation-delay: 250ms; }
-.stagger > *:nth-child(5) { animation-delay: 300ms; }
-.stagger > *:nth-child(6) { animation-delay: 350ms; }
-.stagger > *:nth-child(7) { animation-delay: 400ms; }
-.stagger > *:nth-child(8) { animation-delay: 450ms; }
-
-/* ── Focus & Accessibility ───────────────────────────────────── */
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-accent-hover);
-  outline-offset: 2px;
-}
-
-/* ── Reduced Motion ──────────────────────────────────────────── */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Marca pessoal do Lucas: azul-noite, Bitter e Instrument Sans. Mestre: brand/DESIGN.md no repositório tlx. */
+@custom-variant wide {
+  @media (min-width: 1024px), (orientation: landscape) and (min-width: 640px) {
+    @slot;
   }
 }
 
-/* ── Selection ───────────────────────────────────────────────── */
+@theme {
+  --font-display: "Bitter", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --color-noite: #070d3d;
+  --color-azul: #1231e0;
+  --color-nevoa: #e8ecfb;
+}
+
+body {
+  background: var(--color-noite);
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
 
 ::selection {
-  background-color: rgba(27, 42, 74, 0.4);
-  color: var(--color-primary);
+  background: var(--color-azul);
+  color: #fff;
+}
+
+/* Cena de fundo parada: a obra real com as casas do projeto. Sobe no tablet para as casas ficarem perto do perfil. */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+  .scene {
+    top: -32vw;
+  }
+}
+
+@media (min-width: 1024px), (orientation: landscape) and (min-width: 640px) {
+  .scene {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 34%;
+  }
 }
